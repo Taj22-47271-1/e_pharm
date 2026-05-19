@@ -1,0 +1,603 @@
+* {
+  box-sizing: border-box;
+}
+.nav-btn {
+  background: linear-gradient(135deg, #16a34a, #0f766e);
+  color: white;
+  border: none;
+  padding: 12px 24px;
+  border-radius: 12px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 12px rgba(22, 163, 74, 0.25);
+}
+
+.nav-btn:hover {
+  transform: translateY(-2px);
+  background: linear-gradient(135deg, #15803d, #115e59);
+  box-shadow: 0 8px 20px rgba(15, 118, 110, 0.35);
+}
+
+.nav-btn:active {
+  transform: scale(0.98);
+}
+.order-card {
+  background: white;
+  border-radius: 20px;
+  padding: 25px;
+  margin-top: 25px;
+  border: 1px solid #dbe4f0;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+}
+
+.order-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.status-badge {
+  background: #16a34a;
+  color: white;
+  padding: 6px 14px;
+  border-radius: 30px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.order-date {
+  color: #64748b;
+  margin-bottom: 20px;
+}
+
+.order-total {
+  margin-top: 20px;
+  text-align: right;
+  font-size: 22px;
+  font-weight: 700;
+  color: #0f172a;
+}
+.paymentPage {
+  min-height: 100vh;
+  background: #eef3f9;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 40px 20px;
+}
+
+.paymentCard {
+  width: 560px;
+  background: white;
+  border-radius: 24px;
+  padding: 42px;
+  border: 2px solid #dbe3ee;
+  box-shadow: 0 18px 45px rgba(15, 23, 42, 0.12);
+}
+
+.paymentHeader h1 {
+  font-size: 52px;
+  font-weight: 800;
+  color: #0f172a;
+  margin-bottom: 10px;
+}
+
+.paymentHeader p {
+  font-size: 18px;
+  color: #64748b;
+  margin-bottom: 28px;
+}
+
+.paymentAmountBox {
+  background: linear-gradient(135deg, #0f766e, #2563eb);
+  color: white;
+  border-radius: 20px;
+  padding: 24px 28px;
+  margin-bottom: 30px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.paymentAmountBox span {
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.paymentAmountBox strong {
+  font-size: 38px;
+}
+
+.paymentCard label {
+  display: block;
+  font-weight: 700;
+  color: #0f172a;
+  margin-bottom: 8px;
+}
+
+.paymentCard input {
+  width: 100%;
+  padding: 16px;
+  border: 1px solid #cbd5e1;
+  border-radius: 12px;
+  margin-bottom: 18px;
+  font-size: 16px;
+  outline: none;
+}
+
+.paymentCard input:focus {
+  border-color: #0f766e;
+  box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.12);
+}
+
+.paymentRow {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+
+.payBtn {
+  width: 100%;
+  background: #16a34a;
+  color: white;
+  border: none;
+  padding: 16px;
+  border-radius: 14px;
+  font-size: 18px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.backPaymentBtn {
+  width: 100%;
+  margin-top: 14px;
+  background: #64748b;
+  color: white;
+  border: none;
+  padding: 15px;
+  border-radius: 14px;
+  font-size: 17px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.back-cart-btn:hover {
+  background: #475569;
+}
+.quantityBox {
+  margin: 16px 22px 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+}
+
+.qtyBtn {
+  width: 38px !important;
+  height: 38px;
+  border: none;
+  border-radius: 50%;
+  background: #0f766e !important;
+  color: white;
+  font-size: 22px;
+  font-weight: bold;
+  cursor: pointer;
+  padding: 0 !important;
+}
+
+.qtyBtn:hover {
+  background: #115e59 !important;
+}
+
+.qtyNumber {
+  font-size: 20px;
+  font-weight: bold;
+  min-width: 30px;
+  text-align: center;
+}
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", Arial, sans-serif;
+  background: #f3f6fb;
+  color: #111827;
+}
+
+/* AUTH */
+.auth-page {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #0f766e, #2563eb);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.auth-card {
+  width: 420px;
+  background: white;
+  padding: 36px;
+  border-radius: 16px;
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.2);
+}
+
+.auth-title {
+  text-align: center;
+  font-size: 30px;
+  color: #0f172a;
+  margin-bottom: 28px;
+}
+
+.auth-card input {
+  width: 100%;
+  padding: 15px;
+  margin-bottom: 16px;
+  border: 1px solid #d1d5db;
+  border-radius: 10px;
+  font-size: 15px;
+  outline: none;
+}
+
+.auth-card input:focus {
+  border-color: #2563eb;
+}
+
+.auth-btn {
+  width: 100%;
+  padding: 15px;
+  background: #0f766e;
+  color: white;
+  border: none;
+  border-radius: 10px;
+  font-size: 17px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.auth-links {
+  margin-top: 18px;
+  text-align: center;
+}
+
+.auth-links a {
+  display: block;
+  color: #2563eb;
+  font-weight: 700;
+  text-decoration: none;
+  margin-top: 12px;
+}
+
+.back-btn {
+  width: 100%;
+  margin-top: 14px;
+  padding: 13px;
+  background: #64748b;
+  color: white;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+/* MEDICINES PAGE */
+.medicinesPage {
+  min-height: 100vh;
+  padding: 32px;
+  background: #f3f6fb;
+}
+
+.dashboard-top {
+  background: white;
+  padding: 26px 30px;
+  border-radius: 18px;
+  box-shadow: 0 10px 25px rgba(15, 23, 42, 0.08);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+}
+
+.dashboard-top h1 {
+  margin: 0;
+  font-size: 34px;
+  color: #0f172a;
+}
+
+.top-buttons {
+  display: flex;
+  gap: 12px;
+}
+
+.top-buttons button {
+  background: #0f766e;
+  color: white;
+  border: none;
+  padding: 13px 22px;
+  border-radius: 10px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.top-buttons button:hover {
+  background: #115e59;
+}
+
+.search-input {
+  width: 100%;
+  padding: 16px 18px;
+  border: 1px solid #cbd5e1;
+  border-radius: 14px;
+  font-size: 16px;
+  margin-bottom: 26px;
+  outline: none;
+  background: white;
+}
+
+.search-input:focus {
+  border-color: #0f766e;
+  box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.15);
+}
+
+.medicineGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+  gap: 24px;
+}
+
+.medicineCard {
+  background: white;
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 10px 28px rgba(15, 23, 42, 0.08);
+  transition: 0.25s ease;
+  padding-bottom: 22px;
+}
+
+.medicineCard:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 18px 36px rgba(15, 23, 42, 0.14);
+}
+
+.medicineImage {
+  width: 100%;
+  height: 210px;
+  object-fit: cover;
+  background: #e5e7eb;
+  display: block;
+}
+
+.medicineCard h2 {
+  font-size: 22px;
+  margin: 20px 22px 12px;
+  color: #0f172a;
+}
+
+.medicineCard p {
+  margin: 8px 22px;
+  color: #475569;
+  font-size: 15px;
+}
+
+.medicineCard button {
+  margin: 18px 22px 0;
+  width: calc(100% - 44px);
+  padding: 14px;
+  background: #16a34a;
+  color: white;
+  border: none;
+  border-radius: 12px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.medicineCard button:hover {
+  background: #15803d;
+}
+
+.medicineCard button:disabled {
+  background: #94a3b8;
+  cursor: not-allowed;
+}
+.dashboard-top h1 {
+  margin: 0;
+
+  font-size: 56px;
+  font-weight: 800;
+  letter-spacing: 1px;
+
+  background: linear-gradient(
+    90deg,
+    #0f172a,
+    #0f766e,
+    #2563eb
+  );
+
+  background-clip: text;
+  -webkit-background-clip: text;
+
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+
+  text-shadow: 0 4px 12px rgba(15, 118, 110, 0.15);
+
+  position: relative;
+  display: inline-block;
+}
+.cartQtyBox {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.cartQtyBtn {
+  width: 30px;
+  height: 30px;
+
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+
+  background: white;
+  color: #0f172a;
+
+  font-size: 18px;
+  font-weight: 700;
+
+  cursor: pointer;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  transition: 0.2s ease;
+
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+}
+
+.cartQtyBtn:hover {
+  background: #0f766e;
+  color: white;
+  border-color: #0f766e;
+}
+
+.cartQtyNumber {
+  min-width: 34px;
+
+  text-align: center;
+
+  font-size: 18px;
+  font-weight: 700;
+
+  color: #0f172a;
+}
+
+.cartRemoveBtn {
+  background: #dc2626 !important;
+  color: white;
+  border: none;
+  padding: 10px 18px;
+  border-radius: 10px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.cartRemoveBtn:hover {
+  background: #991b1b !important;
+}
+
+.cartSummary {
+  margin-top: 25px;
+  background: white;
+  padding: 24px;
+  border-radius: 18px;
+  border: 2px solid #dbe3ee;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.cartSummary h2 {
+  font-size: 26px;
+  color: #0f172a;
+}
+
+.cartSummary button {
+  background: #16a34a;
+  color: white;
+  border: none;
+  padding: 14px 28px;
+  border-radius: 12px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.dashboard-top h1::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -10px;
+
+  width: 70%;
+  height: 5px;
+
+  border-radius: 10px;
+
+  background: linear-gradient(
+    90deg,
+    #0f766e,
+    #2563eb
+  );
+}
+
+/* CART + ORDERS */
+.cartPage,
+.ordersPage {
+  min-height: 100vh;
+  padding: 32px;
+  background: #f3f6fb;
+}
+
+.cartPage table,
+.ordersPage table {
+  width: 100%;
+  border-collapse: collapse;
+  background: white;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 10px 25px rgba(15, 23, 42, 0.08);
+}
+
+.cartPage th,
+.ordersPage th {
+  background: #0f172a;
+  color: white;
+  padding: 16px;
+  text-align: left;
+}
+.medicineCard {
+  border: 3px solid #cbd5e1 !important;
+}
+
+.medicineCard:hover {
+  border: 3px solid #0f766e !important;
+}
+
+.cartPage td,
+.ordersPage td {
+  padding: 16px;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.cartPage > button,
+.cartPage button {
+  background: #16a34a;
+  color: white;
+  border: none;
+  padding: 13px 22px;
+  border-radius: 10px;
+  font-weight: 700;
+  cursor: pointer;
+  margin-top: 18px;
+}
+
+@media (max-width: 768px) {
+  .dashboard-top {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+  }
+
+  .top-buttons {
+    flex-wrap: wrap;
+  }
+
+  .medicinesPage,
+  .cartPage,
+  .ordersPage {
+    padding: 18px;
+  }
+
+  .dashboard-top h1 {
+    font-size: 26px;
+  }
+}
