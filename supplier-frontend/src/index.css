@@ -1,17 +1,185 @@
-* {
-  box-sizing: border-box;
+.supplier-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 20px;
+  overflow: hidden;
+  border-radius: 14px;
 }
 
-body {
-  margin: 0;
-  background: #f4f6f8;
-  font-family: Arial, sans-serif;
+.supplier-table th {
+  background: #0f172a;
+  color: white;
+  padding: 18px;
+  text-align: center;
+  font-size: 17px;
 }
 
-button {
-  font-family: Arial, sans-serif;
+.supplier-table td {
+  padding: 14px;
+  text-align: center;
+  vertical-align: middle;
+  border-bottom: 1px solid #e5e7eb;
+  background: white;
 }
 
-input {
-  font-family: Arial, sans-serif;
+.supplier-medicine-img {
+  width: 70px !important;
+  height: 70px !important;
+  object-fit: contain;
+  border-radius: 10px;
+  border: 1px solid #cbd5e1;
+  padding: 4px;
+  background: white;
+}
+
+.delete-btn {
+  background: #ef4444;
+  color: white;
+  border: none;
+  padding: 10px 18px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.auth-page {
+  min-height: 100vh;
+  background: #f1f5f9;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.auth-card {
+  width: 430px;
+  background: white;
+  padding: 42px;
+  border-radius: 16px;
+  box-shadow: 0 12px 35px rgba(15, 23, 42, 0.12);
+  position: relative;
+}
+
+.auth-title {
+  text-align: center;
+  font-size: 34px;
+  margin-bottom: 28px;
+  color: #0f172a;
+}
+
+.auth-card input {
+  width: 100%;
+  padding: 15px;
+  margin-bottom: 16px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  font-size: 16px;
+}
+
+.auth-btn {
+  width: 100%;
+  padding: 15px;
+  background: #2563eb;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 17px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.auth-links {
+  text-align: center;
+  margin-top: 18px;
+}
+
+.auth-links a {
+  color: #2563eb;
+  text-decoration: none;
+  font-weight: 700;
+}
+
+.supplierHomeBtn {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  background: #0f172a;
+  color: white;
+  border: none;
+  padding: 10px 18px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 700;
+}
+.supplier-medicine-list-card {
+  background: white;
+  padding: 28px;
+  border-radius: 18px;
+  border: 1px solid #dbeafe;
+  box-shadow: 0 10px 28px rgba(15, 23, 42, 0.08);
+  margin-top: 30px;
+  overflow-x: auto;
+}
+
+.supplier-medicine-list-card h2 {
+  font-size: 30px;
+  font-weight: 800;
+  color: #0f172a;
+  margin-bottom: 24px;
+}
+
+.supplier-admin-style-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: white;
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+.supplier-admin-style-table thead {
+  background: #0f172a;
+}
+
+.supplier-admin-style-table th {
+  color: white;
+  padding: 18px 20px;
+  text-align: center;
+  font-size: 16px;
+  font-weight: 800;
+}
+
+.supplier-admin-style-table td {
+  padding: 16px 20px;
+  text-align: center;
+  vertical-align: middle;
+  border-bottom: 1px solid #e5e7eb;
+  font-size: 16px;
+  color: #0f172a;
+}
+
+.supplier-admin-style-table tbody tr:hover {
+  background: #f8fafc;
+}
+
+.supplier-admin-style-img {
+  width: 75px;
+  height: 75px;
+  object-fit: contain;
+  border: 1px solid #cbd5e1;
+  border-radius: 12px;
+  padding: 5px;
+  background: white;
+}
+
+.delete-btn {
+  background: #dc2626;
+  color: white;
+  border: none;
+  padding: 10px 18px;
+  border-radius: 10px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.delete-btn:hover {
+  background: #b91c1c;
 }

@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import API from "../services/api";
 
-function SupplierLogin() {
+function Login() {
   const navigate = useNavigate();
 
   const [form, setForm] = useState({
@@ -17,28 +17,18 @@ function SupplierLogin() {
     });
   };
 
-  const handleSubmit = async (e) => {
+  const handleLogin = async (e) => {
     e.preventDefault();
 
     try {
-      const res = await API.post("/auth/login", {
-        email: form.email,
-        password: form.password,
-      });
+      const res = await API.post("/auth/login", form);
 
-      localStorage.setItem(
-        "token",
-        res.data.token || res.data.access_token
-      );
-
-      localStorage.setItem(
-        "user",
-        JSON.stringify(res.data.user)
-      );
+      localStorage.setItem("token", res.data.access_token || res.data.token);
+      localStorage.setItem("user", JSON.stringify(res.data.user || {}));
 
       alert("Supplier Login Successful");
 
-      navigate("/supplier/dashboard");
+      navigate("/dashboard");
     } catch (error) {
       alert(error.response?.data?.message || "Login Failed");
     }
@@ -46,7 +36,17 @@ function SupplierLogin() {
 
   return (
     <div className="auth-page">
-      <form onSubmit={handleSubmit} className="auth-card">
+      <button
+        type="button"
+        className="supplierHomeBtn"
+        onClick={() => {
+          window.location.href = "http://localhost:5175";
+        }}
+      >
+        Home
+      </button>
+
+      <form onSubmit={handleLogin} className="auth-card">
         <h2 className="auth-title">Supplier Login</h2>
 
         <input
@@ -73,14 +73,11 @@ function SupplierLogin() {
 
         <div className="auth-links">
           <Link to="/register">Register</Link>
-
-          <Link to="/forgot-password">
-            Forgot Password?
-          </Link>
+          <Link to="/forgot-password">Forgot Password?</Link>
         </div>
       </form>
     </div>
   );
 }
 
-export default SupplierLogin;
+export default Login;

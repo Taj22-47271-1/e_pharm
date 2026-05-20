@@ -1,0 +1,134 @@
+body {
+  background: #eef2f7;
+  margin: 0;
+  padding: 0;
+  font-family: Arial, sans-serif;
+}
+
+.supplier-dashboard-container {
+  padding: 30px;
+}
+
+.supplier-dashboard-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30px;
+}
+
+.supplier-dashboard-header h1 {
+  font-size: 40px;
+  color: #0b1633;
+}
+
+.logout-btn {
+  background: #ef4444;
+  color: white;
+  border: none;
+  padding: 12px 25px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 16px;
+}
+
+.supplier-dashboard-buttons {
+  display: flex;
+  gap: 15px;
+  margin-bottom: 30px;
+}
+
+.supplier-dashboard-buttons button {
+  background: #2563eb;
+  color: white;
+  border: none;
+  padding: 12px 22px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 15px;
+}
+
+.supplier-card {
+  background: white;
+  padding: 30px;
+  border-radius: 18px;
+  margin-bottom: 30px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+}
+
+.supplier-card h2 {
+  margin-bottom: 20px;
+  color: #0b1633;
+}
+
+.supplier-card form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.supplier-card input {
+  padding: 14px;
+  border-radius: 10px;
+  border: 1px solid #d1d5db;
+  font-size: 15px;
+}
+
+.green-btn {
+  background: #16a34a;
+  color: white;
+  border: none;
+  padding: 14px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 16px;
+}
+
+.medicine-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 20px;
+}
+
+.medicine-table thead {
+  background: #07122d;
+  color: white;
+}
+
+.medicine-table th {
+  padding: 18px;
+  text-align: center;
+  font-size: 17px;
+}
+
+.medicine-table td {
+  padding: 22px;
+  text-align: center;
+  border-bottom: 1px solid #e5e7eb;
+  font-size: 17px;
+}
+
+.medicine-table tr:hover {
+  background: #f8fafc;
+}
+
+.medicine-img {
+  width: 80px;
+  height: 80px;
+  object-fit: cover;
+  border-radius: 12px;
+  border: 1px solid #d1d5db;
+}
+
+.delete-btn {
+  background: #ef4444;
+  color: white;
+  border: none;
+  padding: 10px 22px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 15px;
+}
+
+.delete-btn:hover {
+  background: #dc2626;
+}

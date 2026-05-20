@@ -1,13 +1,13 @@
-import { useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
-import API from '../services/api';
+import { useState } from "react";
+import { Link, useNavigate } from "react-router-dom";
+import API from "../services/api";
 
 function Login() {
   const navigate = useNavigate();
 
   const [form, setForm] = useState({
-    email: '',
-    password: '',
+    email: "",
+    password: "",
   });
 
   const handleChange = (e) => {
@@ -17,28 +17,43 @@ function Login() {
     });
   };
 
-  const handleSubmit = async (e) => {
+  const handleLogin = async (e) => {
     e.preventDefault();
 
     try {
-      const res = await API.post('/auth/login', form);
-      localStorage.setItem('token', res.data.access_token);
-      alert('Login Successful');
-      navigate('/dashboard');
+      const res = await API.post("/auth/login", form);
+
+      localStorage.setItem("token", res.data.access_token || res.data.token);
+      localStorage.setItem("user", JSON.stringify(res.data.user || {}));
+
+      alert("Supplier Login Successful");
+
+      navigate("/dashboard");
     } catch (error) {
-      alert(error.response?.data?.message || 'Login Failed');
+      alert(error.response?.data?.message || "Login Failed");
     }
   };
 
   return (
     <div className="auth-page">
-      <form onSubmit={handleSubmit} className="auth-card">
-        <h2 className="auth-title">Admin Login</h2>
+      <button
+        type="button"
+        className="supplierHomeBtn"
+        onClick={() => {
+          window.location.href = "http://localhost:5175";
+        }}
+      >
+        Home
+      </button>
+
+      <form onSubmit={handleLogin} className="auth-card">
+        <h2 className="auth-title">Supplier Login</h2>
 
         <input
           type="email"
           name="email"
-          placeholder="Enter Email"
+          placeholder="Email"
+          value={form.email}
           onChange={handleChange}
           required
         />
@@ -46,7 +61,8 @@ function Login() {
         <input
           type="password"
           name="password"
-          placeholder="Enter Password"
+          placeholder="Password"
+          value={form.password}
           onChange={handleChange}
           required
         />
@@ -54,10 +70,9 @@ function Login() {
         <button type="submit" className="auth-btn">
           Login
         </button>
-        
 
         <div className="auth-links">
-          <Link to="/register">Create New Account</Link>
+          <Link to="/register">Register</Link>
           <Link to="/forgot-password">Forgot Password?</Link>
         </div>
       </form>

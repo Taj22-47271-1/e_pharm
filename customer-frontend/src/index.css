@@ -1,6 +1,211 @@
 * {
   box-sizing: border-box;
 }
+.homeBtn {
+  position: absolute;
+  top: 25px;
+  right: 25px;
+
+  width: auto;
+  min-width: 90px;
+
+  background: #64748b;
+  color: white;
+  border: none;
+
+  padding: 10px 18px;
+  border-radius: 10px;
+
+  font-size: 14px;
+  font-weight: 800;
+
+  cursor: pointer;
+
+  z-index: 10;
+}
+
+.homeBtn:hover {
+  background: #475569;
+}
+
+.deal-slider {
+  position: relative;
+  min-height: 260px;
+  background: linear-gradient(135deg, #0f766e, #2563eb);
+  border-radius: 24px;
+  padding: 42px;
+  margin-bottom: 30px;
+  overflow: hidden;
+  color: white;
+  box-shadow: 0 15px 35px rgba(15, 23, 42, 0.18);
+}
+
+.deal-slider::after {
+  content: "";
+  position: absolute;
+  right: -80px;
+  top: -80px;
+  width: 260px;
+  height: 260px;
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 50%;
+}
+
+.deal-content {
+  position: relative;
+  z-index: 2;
+  max-width: 620px;
+}
+
+.deal-content span {
+  display: inline-block;
+  background: #facc15;
+  color: #0f172a;
+  padding: 8px 18px;
+  border-radius: 999px;
+  font-weight: 900;
+  margin-bottom: 16px;
+}
+
+.deal-content h2 {
+  font-size: 44px;
+  font-weight: 900;
+  margin-bottom: 12px;
+}
+
+.deal-content p {
+  font-size: 20px;
+  margin-bottom: 24px;
+  color: #e0f2fe;
+}
+
+.deal-content button {
+  background: white;
+  color: #0f766e;
+  border: none;
+  padding: 14px 28px;
+  border-radius: 14px;
+  font-size: 16px;
+  font-weight: 900;
+  cursor: pointer;
+}
+
+.deal-content button:hover {
+  background: #f8fafc;
+  transform: translateY(-2px);
+}
+
+.deal-dots {
+  position: absolute;
+  left: 42px;
+  bottom: 24px;
+  display: flex;
+  gap: 10px;
+  z-index: 3;
+}
+
+.deal-dots button {
+  width: 12px;
+  height: 12px;
+  border: none;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.45);
+  cursor: pointer;
+}
+
+.deal-dots .active-dot {
+  width: 32px;
+  border-radius: 20px;
+  background: white;
+}
+
+.system-home-page {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #0f766e, #2563eb);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 30px;
+}
+
+.system-home-card,
+.login-option-card {
+  width: 560px;
+  background: #ffffff;
+  border-radius: 26px;
+  padding: 48px;
+  text-align: center;
+  box-shadow: 0 24px 60px rgba(15, 23, 42, 0.25);
+  border: 2px solid rgba(255, 255, 255, 0.5);
+}
+
+.system-home-card h1,
+.login-option-card h1 {
+  font-size: 42px;
+  font-weight: 900;
+  color: #0f172a;
+  margin-bottom: 18px;
+}
+
+.system-home-card p {
+  font-size: 18px;
+  line-height: 1.6;
+  color: #64748b;
+  margin-bottom: 34px;
+}
+
+.system-home-card button,
+.login-option-card button {
+  width: 100%;
+  padding: 16px;
+  margin-top: 16px;
+  border: none;
+  border-radius: 14px;
+  background: #0f766e;
+  color: white;
+  font-size: 17px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: 0.25s ease;
+}
+
+.system-home-card button:hover,
+.login-option-card button:hover {
+  background: #115e59;
+  transform: translateY(-2px);
+}
+
+.login-option-card button:nth-child(2) {
+  background: #2563eb;
+}
+
+.login-option-card button:nth-child(2):hover {
+  background: #1d4ed8;
+}
+
+.login-option-card button:nth-child(3) {
+  background: #7c3aed;
+}
+
+.login-option-card button:nth-child(3):hover {
+  background: #6d28d9;
+}
+
+.login-option-card button:nth-child(4) {
+  background: #16a34a;
+}
+
+.login-option-card button:nth-child(4):hover {
+  background: #15803d;
+}
+
+.option-back-btn {
+  background: #64748b !important;
+}
+
+.option-back-btn:hover {
+  background: #475569 !important;
+}
 .nav-btn {
   background: linear-gradient(135deg, #16a34a, #0f766e);
   color: white;

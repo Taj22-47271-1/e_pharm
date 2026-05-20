@@ -1,1 +1,26 @@
-@import "tailwindcss";
+.homeBtn {
+  position: absolute;
+  top: 25px;
+  right: 25px;
+
+  width: auto;
+  min-width: 90px;
+
+  background: #64748b;
+  color: white;
+  border: none;
+
+  padding: 10px 18px;
+  border-radius: 10px;
+
+  font-size: 14px;
+  font-weight: 800;
+
+  cursor: pointer;
+
+  z-index: 10;
+}
+
+.homeBtn:hover {
+  background: #475569;
+}

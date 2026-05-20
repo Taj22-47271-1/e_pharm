@@ -21,16 +21,12 @@ function CustomerLogin() {
     e.preventDefault();
 
     try {
-      const res = await API.post("/auth/login", {
-        email: form.email,
-        password: form.password,
-      });
+      const res = await API.post("/auth/login", form);
 
       localStorage.setItem("token", res.data.access_token || res.data.token);
       localStorage.setItem("user", JSON.stringify(res.data.user || {}));
 
       alert("Customer Login Successful");
-
       navigate("/medicines");
     } catch (error) {
       alert(error.response?.data?.message || "Login Failed");
@@ -40,6 +36,14 @@ function CustomerLogin() {
   return (
     <div className="auth-page">
       <form onSubmit={handleSubmit} className="auth-card">
+        <button
+          type="button"
+          className="homeBtn"
+          onClick={() => navigate("/")}
+        >
+          Home
+        </button>
+
         <h2 className="auth-title">Customer Login</h2>
 
         <input

@@ -1,9 +1,9 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import API from "../services/api";
-import "../App.css";
+import "./Dashboard.css";
 
-function SupplierDashboard() {
+function Dashboard() {
   const navigate = useNavigate();
 
   const [activeSection, setActiveSection] = useState("medicine");
@@ -12,7 +12,7 @@ function SupplierDashboard() {
   const savedUser = JSON.parse(localStorage.getItem("user") || "{}");
 
   const [profile, setProfile] = useState({
-    fullName: savedUser.fullName || "",
+    fullName: savedUser.fullName || savedUser.name || "",
     email: savedUser.email || "",
     role: savedUser.role || "supplier",
   });
@@ -22,7 +22,14 @@ function SupplierDashboard() {
     category: "",
     price: "",
     quantity: "",
+    expiryDate: "",
     image: null,
+  });
+
+  const [passwordData, setPasswordData] = useState({
+    oldPassword: "",
+    newPassword: "",
+    confirmPassword: "",
   });
 
   useEffect(() => {
@@ -38,17 +45,22 @@ function SupplierDashboard() {
     }
   };
 
+  const getImageSrc = (imagePath) => {
+    if (!imagePath) return "";
+
+    if (imagePath.startsWith("http")) return imagePath;
+
+    if (imagePath.startsWith("/")) {
+      return `http://localhost:3000${imagePath}`;
+    }
+
+    return `http://localhost:3000/${imagePath}`;
+  };
+
   const handleMedicineChange = (e) => {
     setMedicineForm({
       ...medicineForm,
       [e.target.name]: e.target.value,
-    });
-  };
-
-  const handleImage = (e) => {
-    setMedicineForm({
-      ...medicineForm,
-      image: e.target.files[0],
     });
   };
 
@@ -62,6 +74,7 @@ function SupplierDashboard() {
       formData.append("category", medicineForm.category);
       formData.append("price", medicineForm.price);
       formData.append("quantity", medicineForm.quantity);
+      formData.append("expiryDate", medicineForm.expiryDate);
 
       if (medicineForm.image) {
         formData.append("image", medicineForm.image);
@@ -80,45 +93,34 @@ function SupplierDashboard() {
         category: "",
         price: "",
         quantity: "",
+        expiryDate: "",
         image: null,
       });
 
       e.target.reset();
       loadMedicines();
     } catch (error) {
-      alert(error.response?.data?.message || "Medicine add failed");
+      console.log(error.response?.data || error.message);
+      alert(error.response?.data?.message || "Medicine Add Failed");
     }
   };
 
   const deleteMedicine = async (id) => {
-    if (!window.confirm("Are you sure you want to delete this medicine?")) {
-      return;
-    }
+    const confirmDelete = window.confirm(
+      "Are you sure you want to delete this medicine?"
+    );
+
+    if (!confirmDelete) return;
 
     try {
       await API.delete(`/medicines/${id}`);
-      alert("Medicine Deleted");
+
+      alert("Medicine Deleted Successfully");
       loadMedicines();
     } catch (error) {
-      alert(error.response?.data?.message || "Delete failed");
+      console.log(error.response?.data || error.message);
+      alert(error.response?.data?.message || "Delete Failed");
     }
-  };
-
-  const getImageSrc = (imagePath) => {
-    if (!imagePath) return "";
-
-    if (imagePath.startsWith("http")) {
-      return imagePath;
-    }
-
-    return `http://localhost:3000${imagePath}`;
-  };
-
-  const handleProfileChange = (e) => {
-    setProfile({
-      ...profile,
-      [e.target.name]: e.target.value,
-    });
   };
 
   const updateProfile = (e) => {
@@ -129,6 +131,7 @@ function SupplierDashboard() {
     const updatedUser = {
       ...oldUser,
       fullName: profile.fullName,
+      name: profile.fullName,
       email: profile.email,
       role: profile.role,
     };
@@ -138,6 +141,33 @@ function SupplierDashboard() {
     alert("Profile Updated Successfully");
   };
 
+  const changePassword = async (e) => {
+    e.preventDefault();
+
+    if (passwordData.newPassword !== passwordData.confirmPassword) {
+      alert("New password and confirm password do not match");
+      return;
+    }
+
+    try {
+      await API.patch("/auth/change-password", {
+        oldPassword: passwordData.oldPassword,
+        newPassword: passwordData.newPassword,
+        confirmPassword: passwordData.confirmPassword,
+      });
+
+      alert("Password Changed Successfully. Please login again.");
+
+      localStorage.removeItem("token");
+      localStorage.removeItem("user");
+
+      navigate("/");
+    } catch (error) {
+      console.log(error.response?.data || error.message);
+      alert(error.response?.data?.message || "Password Change Failed");
+    }
+  };
+
   const logout = () => {
     localStorage.removeItem("token");
     localStorage.removeItem("user");
@@ -145,198 +175,244 @@ function SupplierDashboard() {
   };
 
   return (
-    <div className="supplier-page">
-      <div className="supplier-top">
-        <h2 className="supplier-title">Supplier Dashboard</h2>
+    <div className="supplier-dashboard-container">
+      <div className="supplier-dashboard-header">
+        <h1>Supplier Dashboard</h1>
 
-        <button type="button" onClick={logout} className="logout-btn">
+        <button type="button" className="logout-btn" onClick={logout}>
           Logout
         </button>
       </div>
 
-      <div className="supplier-buttons">
-        <button
-          type="button"
-          onClick={() => setActiveSection("medicine")}
-          className="add-tab"
-        >
+      <div className="supplier-dashboard-buttons">
+        <button type="button" onClick={() => setActiveSection("medicine")}>
           Add Medicine
         </button>
 
-        <button
-          type="button"
-          onClick={() => setActiveSection("profile")}
-          className="profile-tab"
-        >
+        <button type="button" onClick={() => setActiveSection("profile")}>
           View Profile
+        </button>
+
+        <button type="button" onClick={() => setActiveSection("password")}>
+          Change Password
         </button>
       </div>
 
       {activeSection === "medicine" && (
-        <>
-          <div className="supplier-card">
-            <h3 className="section-title">Add Medicine</h3>
+        <div className="supplier-card">
+          <h2>Add Medicine</h2>
 
-            <form onSubmit={addMedicine}>
-              <input
-                type="text"
-                name="name"
-                placeholder="Medicine Name"
-                value={medicineForm.name}
-                onChange={handleMedicineChange}
-                className="supplier-input"
-                required
-              />
+          <form onSubmit={addMedicine}>
+            <input
+              type="text"
+              name="name"
+              placeholder="Medicine Name"
+              value={medicineForm.name}
+              onChange={handleMedicineChange}
+              required
+            />
 
-              <input
-                type="text"
-                name="category"
-                placeholder="Category"
-                value={medicineForm.category}
-                onChange={handleMedicineChange}
-                className="supplier-input"
-                required
-              />
+            <input
+              type="text"
+              name="category"
+              placeholder="Category"
+              value={medicineForm.category}
+              onChange={handleMedicineChange}
+              required
+            />
 
-              <input
-                type="number"
-                name="price"
-                placeholder="Price"
-                value={medicineForm.price}
-                onChange={handleMedicineChange}
-                className="supplier-input"
-                required
-              />
+            <input
+              type="file"
+              accept="image/*"
+              onChange={(e) =>
+                setMedicineForm({
+                  ...medicineForm,
+                  image: e.target.files[0],
+                })
+              }
+            />
 
-              <input
-                type="number"
-                name="quantity"
-                placeholder="Quantity"
-                value={medicineForm.quantity}
-                onChange={handleMedicineChange}
-                className="supplier-input"
-                required
-              />
+            <input
+              type="number"
+              name="price"
+              placeholder="Price"
+              value={medicineForm.price}
+              onChange={handleMedicineChange}
+              required
+            />
 
-              <input
-                type="file"
-                accept="image/*"
-                onChange={handleImage}
-                className="supplier-input"
-              />
+            <input
+              type="number"
+              name="quantity"
+              placeholder="Quantity"
+              value={medicineForm.quantity}
+              onChange={handleMedicineChange}
+              required
+            />
 
-              <button type="submit" className="add-medicine-btn">
-                Add Medicine
-              </button>
-            </form>
-          </div>
+            <input
+              type="date"
+              name="expiryDate"
+              value={medicineForm.expiryDate}
+              onChange={handleMedicineChange}
+              required
+            />
 
-          <div>
-            <h3 className="section-title">Medicine List</h3>
-
-            <table className="supplier-table">
-              <thead>
-                <tr>
-                  <th>Image</th>
-                  <th>Name</th>
-                  <th>Category</th>
-                  <th>Price</th>
-                  <th>Quantity</th>
-                  <th>Action</th>
-                </tr>
-              </thead>
-
-              <tbody>
-                {medicines.length === 0 ? (
-                  <tr>
-                    <td colSpan="6">No medicine found.</td>
-                  </tr>
-                ) : (
-                  medicines.map((medicine) => (
-                    <tr key={medicine.id}>
-                      <td>
-                        {medicine.imageUrl ? (
-                          <img
-                            src={getImageSrc(medicine.imageUrl)}
-                            alt={medicine.name}
-                            style={{
-                              width: "70px",
-                              height: "70px",
-                              objectFit: "cover",
-                              borderRadius: "4px",
-                            }}
-                          />
-                        ) : (
-                          "No Image"
-                        )}
-                      </td>
-
-                      <td>{medicine.name}</td>
-                      <td>{medicine.category}</td>
-                      <td>{medicine.price}</td>
-                      <td>{medicine.quantity}</td>
-
-                      <td>
-                        <button
-                          type="button"
-                          onClick={() => deleteMedicine(medicine.id)}
-                          className="delete-btn"
-                        >
-                          Delete
-                        </button>
-                      </td>
-                    </tr>
-                  ))
-                )}
-              </tbody>
-            </table>
-          </div>
-        </>
+            <button type="submit" className="green-btn">
+              Add Medicine
+            </button>
+          </form>
+        </div>
       )}
 
       {activeSection === "profile" && (
         <div className="supplier-card">
-          <h3 className="section-title">Supplier Profile</h3>
+          <h2>Supplier Profile</h2>
 
           <form onSubmit={updateProfile}>
             <input
               type="text"
-              name="fullName"
               placeholder="Full Name"
               value={profile.fullName}
-              onChange={handleProfileChange}
-              className="supplier-input"
+              onChange={(e) =>
+                setProfile({
+                  ...profile,
+                  fullName: e.target.value,
+                })
+              }
               required
             />
 
             <input
               type="email"
-              name="email"
               placeholder="Email"
               value={profile.email}
-              onChange={handleProfileChange}
-              className="supplier-input"
+              onChange={(e) =>
+                setProfile({
+                  ...profile,
+                  email: e.target.value,
+                })
+              }
               required
             />
 
-            <input
-              type="text"
-              name="role"
-              placeholder="Role"
-              value={profile.role}
-              onChange={handleProfileChange}
-              className="supplier-input"
-              disabled
-            />
+            <input type="text" value={profile.role} disabled />
 
-            <button type="submit" className="add-medicine-btn">
+            <button type="submit" className="green-btn">
               Update Profile
             </button>
           </form>
         </div>
       )}
+
+      {activeSection === "password" && (
+        <div className="supplier-card">
+          <h2>Change Password</h2>
+
+          <form onSubmit={changePassword}>
+            <input
+              type="password"
+              placeholder="Old Password"
+              value={passwordData.oldPassword}
+              onChange={(e) =>
+                setPasswordData({
+                  ...passwordData,
+                  oldPassword: e.target.value,
+                })
+              }
+              required
+            />
+
+            <input
+              type="password"
+              placeholder="New Password"
+              value={passwordData.newPassword}
+              onChange={(e) =>
+                setPasswordData({
+                  ...passwordData,
+                  newPassword: e.target.value,
+                })
+              }
+              required
+            />
+
+            <input
+              type="password"
+              placeholder="Confirm New Password"
+              value={passwordData.confirmPassword}
+              onChange={(e) =>
+                setPasswordData({
+                  ...passwordData,
+                  confirmPassword: e.target.value,
+                })
+              }
+              required
+            />
+
+            <button type="submit" className="green-btn">
+              Change Password
+            </button>
+          </form>
+        </div>
+      )}
+
+      <div className="supplier-card">
+        <h2>Medicine List</h2>
+
+        <table className="medicine-table">
+          <thead>
+            <tr>
+              <th>Image</th>
+              <th>Name</th>
+              <th>Category</th>
+              <th>Price</th>
+              <th>Quantity</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            {medicines.length === 0 ? (
+              <tr>
+                <td colSpan="6">No Medicine Found</td>
+              </tr>
+            ) : (
+              medicines.map((medicine) => (
+                <tr key={medicine.id}>
+                  <td>
+                    {medicine.imageUrl || medicine.image ? (
+                      <img
+                        src={getImageSrc(medicine.imageUrl || medicine.image)}
+                        alt={medicine.name}
+                        className="medicine-img"
+                      />
+                    ) : (
+                      "No Image"
+                    )}
+                  </td>
+
+                  <td>{medicine.name}</td>
+                  <td>{medicine.category}</td>
+                  <td>{medicine.price}</td>
+                  <td>{medicine.quantity}</td>
+
+                  <td>
+                    <button
+                      type="button"
+                      className="delete-btn"
+                      onClick={() => deleteMedicine(medicine.id)}
+                    >
+                      Delete
+                    </button>
+                  </td>
+                </tr>
+              ))
+            )}
+          </tbody>
+        </table>
+      </div>
     </div>
   );
 }
 
-export default SupplierDashboard;
+export default Dashboard;

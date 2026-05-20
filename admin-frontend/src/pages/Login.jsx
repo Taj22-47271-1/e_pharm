@@ -21,16 +21,12 @@ function Login() {
     e.preventDefault();
 
     try {
-      const res = await API.post("/auth/login", {
-        email: form.email,
-        password: form.password,
-      });
+      const res = await API.post("/auth/login", form);
 
-      localStorage.setItem("token", res.data.token || res.data.access_token);
-      localStorage.setItem("user", JSON.stringify(res.data.user));
+      localStorage.setItem("token", res.data.access_token || res.data.token);
+      localStorage.setItem("user", JSON.stringify(res.data.user || {}));
 
-      alert("Login Successful");
-
+      alert("Admin Login Successful");
       navigate("/dashboard");
     } catch (error) {
       alert(error.response?.data?.message || "Login Failed");
@@ -40,6 +36,14 @@ function Login() {
   return (
     <div className="auth-page">
       <form onSubmit={handleSubmit} className="auth-card">
+        <button
+          type="button"
+          className="homeBtn"
+          onClick={() => (window.location.href = "http://localhost:5175")}
+        >
+          Home
+        </button>
+
         <h2 className="auth-title">Admin Login</h2>
 
         <input
